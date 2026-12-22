@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ profile.title }}</title>
+  <meta name="description" content="{{ profile.meta_description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Fixed Deep-Space Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-logo" aria-hidden="true">S</span>
+        <span class="brand-text">{{ profile.first_name }} <span class="brand-sep">| AI/ML</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#spotlight">Spotlight</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-resume" href="{{ url_for('resume') }}">Resume</a>
+      </nav>
+    </div>
+    <span id="bar" aria-hidden="true"></span>
+  </header>
+
+  <main>
+    <!-- HERO: Signature Violet Spine + Interactive 3D WebGL Neural Core -->
+    <section class="hero" id="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="hero-spine" aria-hidden="true">
+            <span class="spine-dot"></span>
+            <span class="spine-line"></span>
+          </div>
+          <div class="hero-copy">
+            <p class="hero-status"><span class="status-pulse"></span>{{ profile.availability }}</p>
+            <h1>Hi, I’m <span class="violet">{{ profile.last_name }}</span></h1>
+            <p class="hero-sub">
+              I build AI agents, RAG pipelines, and real-time computer vision systems with Python, FastAPI &amp; LLMs.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="{{ url_for('resume') }}">View Resume</a>
+              <a class="btn btn-secondary" href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="btn btn-ghost" href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              {% if profile.email %}
+              <button class="btn btn-ghost" type="button" data-copy="{{ profile.email }}">Copy Email</button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-3d-wrap">
+          <canvas id="hero-canvas" aria-label="Interactive 3D AI Neural Core"></canvas>
+          <span class="canvas-hint">Drag to rotate · Interactive 3D WebGL</span>
+        </div>
+      </div>
+
+      <a class="scroll-pill" href="#about" aria-label="Scroll to overview">
+        <span class="scroll-dot"></span>
+      </a>
+    </section>
+
+    <!-- ABOUT / OVERVIEW + 3D TILT CAPABILITY CARDS -->
+    <section id="about" class="section">
+      <div class="container">
+        <p class="section-sub">Introduction</p>
+        <h2 class="section-title">Overview.</h2>
+        <p class="section-copy">{{ profile.about }}</p>
+
+        <div class="service-grid">
+          {% for feat in profile.features %}
+          <div class="tilt-border" data-tilt>
+            <div class="service-card">
+              <div class="service-icon" aria-hidden="true">
+                {% if feat.icon == 'sparkles' %}
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg>
+                {% elif feat.icon == 'graph' %}
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5L10.8 15.2"/><path d="M15.5 7.5L13.2 15.2"/><path d="M9 6h6"/></svg>
+                {% elif feat.icon == 'eye' %}
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                {% else %}
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                {% endif %}
+              </div>
+              <h3>{{ feat.title }}</h3>
+              <p class="service-desc">{{ feat.description }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Compact Metrics Bar -->
+        <div class="stats-row">
+          {% for item in profile.highlights %}
+          <div class="stat-box">
+            <strong>{{ item.value }}</strong>
+            <span>{{ item.label }}</span>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Live Python /api/ask Interactive Console -->
+        <div class="ask-panel">
+          <div class="ask-head">
+            <div>
+              <span class="badge-live">LIVE API</span>
+              <h3>Ask About Me</h3>
+            </div>
+            <span class="mute small">Powered by Python &amp; Flask <code>/api/ask</code></span>
+          </div>
+          <form id="f" action="{{ url_for('api_ask') }}" method="get">
+            <input id="q" name="q" aria-label="Ask a recruiter question" placeholder="Why hire you? Ask about RAG, YOLO, FastAPI, certifications...">
+            <button class="btn btn-primary" type="submit">Ask</button>
+          </form>
+          <div class="chips ask-chips">
+            {% for question in quick_questions %}
+            <button class="chip" type="button">{{ question }}</button>
+            {% endfor %}
+          </div>
+          <div id="out" aria-live="polite">Pick a question or type your own to query the Flask backend.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY: Signature Center-Spine Vertical Timeline -->
+    <section id="journey" class="section">
+      <div class="container">
+        <p class="section-sub center">What I have done so far</p>
+        <h2 class="section-title center">Education &amp; Journey.</h2>
+
+        <div class="vtimeline">
+          {% for item in education %}
+          <div class="vt-item {{ 'left' if loop.index0 % 2 == 0 else 'right' }}">
+            <div class="vt-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="vt-card">
+              <span class="vt-date">{{ item.period }}</span>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.detail }}</p>
+            </div>
+          </div>
+          {% endfor %}
+
+          {% for item in achievements %}
+          <div class="vt-item {{ 'left' if loop.index0 % 2 == 0 else 'right' }}">
+            <div class="vt-badge vt-badge-teal" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <div class="vt-card">
+              <span class="vt-date">{{ item.period }}</span>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.detail }}</p>
+            </div>
+          </div>
+          {% endfor %}
+
+          <div class="vt-item right">
+            <div class="vt-badge vt-badge-pink" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="vt-card">
+              <span class="vt-date">Certifications</span>
+              <h3>Verified AI &amp; Data Credentials</h3>
+              <ul class="vt-list">
+                {% for cert in certifications %}
+                <li><strong>{{ cert.name }}</strong> — {{ cert.issuer }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH STACK: 3D-Shaded Floating Skill Orbs -->
+    <section id="tech" class="section">
+      <div class="container">
+        <p class="section-sub center">My toolkit</p>
+        <h2 class="section-title center">Technologies.</h2>
+
+        <div class="orb-grid">
+          {% for group in skill_groups %}
+          <div class="skill-group-card">
+            <h3>{{ group.group }}</h3>
+            <div class="orb-list">
+              {% for item in group['items'] %}
+              <span class="tech-orb" style="--delay: {{ (loop.index0 * 0.25) | round(2) }}s">{{ item }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="roles-bar">
+          <span class="mute small">Target roles:</span>
+          {% for role in profile.target_roles %}
+          <span class="role-tag">{{ role }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- SPOTLIGHT: Top 2 Highlighted Projects -->
+    <section id="spotlight" class="section spotlight-section">
+      <div class="container">
+        <p class="section-sub">Flagship Highlights</p>
+        <h2 class="section-title">Spotlight <span class="violet">Projects.</span></h2>
+        <p class="section-copy">
+          Two standout builds that best reflect my AI/ML engineering depth — spanning retrieval-augmented generation and real-time computer vision.
+        </p>
+
+        <div class="spotlight-grid">
+          {% for project in spotlight_projects %}
+          <article class="tilt-border spotlight-frame" data-tilt>
+            <div class="spotlight-card">
+              <div class="spotlight-banner {{ 'sb-0' if loop.index0 == 0 else 'sb-1' }}">
+                <span class="spotlight-rank">0{{ loop.index }} · Spotlight</span>
+                <span class="pv-label">{{ project.category }}</span>
+              </div>
+
+              <div class="spotlight-body">
+                <h3>{{ project.title }}</h3>
+                <p class="spotlight-summary">{{ project.summary }}</p>
+
+                {% if project.bullets %}
+                <ul class="spotlight-bullets">
+                  {% for bullet in project.bullets %}
+                  <li>{{ bullet }}</li>
+                  {% endfor %}
+                </ul>
+                {% endif %}
+
+                <div class="hashtags">
+                  {% for tech in project.stack %}
+                  <span class="tag tag-{{ loop.index0 % 3 }}">#{{ tech | lower | replace(' ', '-') }}</span>
+                  {% endfor %}
+                </div>
+
+                <div class="spotlight-footer">
+                  <a class="btn btn-primary" href="{{ project.github }}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS: 3D-Tilting Showcase Cards with Colored Hashtags -->
+    <section id="projects" class="section">
+      <div class="container">
+        <p class="section-sub">My work</p>
+        <h2 class="section-title">Projects.</h2>
+        <p class="section-copy">
+          Real-world AI/ML, computer vision, and full-stack projects with public GitHub repositories.
+        </p>
+
+        <div class="filter-bar" id="filters" role="group" aria-label="Filter projects">
+          {% for item in filters %}
+          <button class="chip" type="button" data-f="{{ item.tag }}" aria-pressed="{{ 'true' if item.tag == active_filter else 'false' }}">{{ item.label }}</button>
+          {% endfor %}
+        </div>
+
+        <div class="project-grid" id="featured-grid">
+          {% for project in featured_projects %}
+          {% set theme_idx = loop.index0 % 3 %}
+          <article class="project-card" data-tilt data-id="{{ project.id }}" data-t="{{ project.tags | join(' ') }}"{% if active_filter and active_filter not in project.tags %} style="display:none"{% endif %}>
+            <div class="project-visual pv-{{ theme_idx }}">
+              <span class="pv-label">{{ project.category }}</span>
+              <a class="github-orb" href="{{ project.github }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ project.title }} on GitHub" title="View code on GitHub">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              </a>
+              <div class="pv-title">{{ project.stack[:3] | join(' · ') }}</div>
+            </div>
+
+            <div class="project-body">
+              <h3>{{ project.title }}</h3>
+              <p class="project-summary">{{ project.summary }}</p>
+              {% if project.bullets %}
+              <ul class="project-bullets">
+                {% for bullet in project.bullets %}
+                <li>{{ bullet }}</li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+              <div class="hashtags">
+                {% for tech in project.stack[:6] %}
+                <span class="tag tag-{{ loop.index0 % 3 }}">#{{ tech | lower | replace(' ', '-') }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <p id="no-featured" class="empty-msg" style="display:none">No flagship projects match this filter.</p>
+
+        {% if more_projects %}
+        {% set ns = namespace(has_visible=false) %}
+        {% for project in more_projects %}
+          {% if not active_filter or active_filter in project.tags %}{% set ns.has_visible = true %}{% endif %}
+        {% endfor %}
+        <details class="more-projects" id="more-projects"{% if active_filter == 'web' %} open{% endif %}{% if active_filter and not ns.has_visible %} style="display:none"{% endif %}>
+          <summary>Additional &amp; earlier projects ({{ more_projects | length }})</summary>
+          <div class="more-grid">
+            {% for project in more_projects %}
+            <article class="mini-card" data-id="{{ project.id }}" data-t="{{ project.tags | join(' ') }}"{% if active_filter and active_filter not in project.tags %} style="display:none"{% endif %}>
+              <div class="mini-top">
+                <span class="pv-label">{{ project.category }}</span>
+                <a class="repo-link" href="{{ project.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+              <h3>{{ project.title }}</h3>
+              <p class="project-summary">{{ project.summary }}</p>
+              <div class="hashtags">
+                {% for tech in project.stack %}
+                <span class="tag tag-{{ loop.index0 % 3 }}">#{{ tech | lower | replace(' ', '-') }}</span>
+                {% endfor %}
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </details>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- CONTACT: Starfield Canvas + Card + Interactive 3D Globe -->
+    <section id="contact" class="contact-section">
+      <canvas id="stars-canvas" aria-hidden="true"></canvas>
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <p class="section-sub">Get in touch</p>
+          <h2 class="section-title">Contact.</h2>
+          <p class="contact-copy">
+            Open to AI/ML Engineer, GenAI / RAG, Computer Vision, and Python / FastAPI internships and entry-level roles in Hyderabad or remote.
+          </p>
+
+          <dl class="contact-meta">
+            <div><dt>Location</dt><dd>{{ profile.location }}</dd></div>
+            <div><dt>Graduation</dt><dd>2027 · B.Tech CS &amp; Data Science</dd></div>
+            <div><dt>CGPA</dt><dd>7.55 · Intermediate 96.4%</dd></div>
+          </dl>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="{{ url_for('resume') }}">View Printable Resume</a>
+            <a class="btn btn-secondary" href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">Message on LinkedIn ↗</a>
+            <a class="btn btn-ghost" href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            {% if profile.email %}
+            <a class="btn btn-ghost" href="mailto:{{ profile.email }}">Email Me</a>
+            <button class="btn btn-ghost" type="button" data-copy="{{ profile.email }}">Copy Email</button>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="earth-wrap">
+          <canvas id="earth-canvas" aria-label="Interactive 3D Planet"></canvas>
+          <span class="canvas-hint">Drag to spin · 3D WebGL Globe</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>{{ profile.first_name }} {{ profile.last_name }} · Built with Python, Flask &amp; Three.js WebGL</span>
+      <a href="#">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script type="module" src="{{ url_for('static', filename='scene3d.js') }}"></script>
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>
