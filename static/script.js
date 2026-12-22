@@ -12,7 +12,7 @@ const isStaticMode = document.body.dataset.static === 'true';
 let staticDataPromise = null;
 function loadStaticData() {
   if (!staticDataPromise) {
-    staticDataPromise = fetch('/static/portfolio-data.json').then((res) => {
+    staticDataPromise = fetch('./static/portfolio-data.json').then((res) => {
       if (!res.ok) throw new Error('Failed to load portfolio data');
       return res.json();
     });
