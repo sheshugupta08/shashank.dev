@@ -373,12 +373,15 @@ ACHIEVEMENTS: list[dict[str, str]] = [
     },
 ]
 
+# Paste your certificate URL inside "url" for each entry to show a clickable link automatically.
 CERTIFICATIONS: list[dict[str, str]] = [
-    {"issuer": "Cisco", "name": "Introduction to Data Science"},
-    {"issuer": "Salesforce", "name": "Platform Developer"},
-    {"issuer": "Simplilearn", "name": "Introduction to AI"},
-    {"issuer": "Claude Academy", "name": "Claude Code In Action"},
-    {"issuer": "Copado", "name": "Copado Certified Copado Data 360"},
+    {"issuer": "Cisco", "name": "Introduction to Data Science", "url": "https://drive.google.com/file/d/1_5cjJazGnTWiL_yHmVnHM6Ue0-5NJsA5/view?usp=drive_link"},
+    {"issuer": "Salesforce", "name": "Platform Developer", "url": "https://drive.google.com/file/d/1EanUCv2E0aB2pIbuTHAV3niukfsQ7JLH/view?usp=drive_link"},
+    {"issuer": "Salesforce", "name": "Agentforce Specialist", "url": "https://drive.google.com/file/d/13VGFSs9kCdcY0sDXpWPnSl4dBXO_gGdf/view?usp=drive_link"},
+    {"issuer": "Simplilearn", "name": "Introduction to AI", "url": "https://drive.google.com/file/d/1PvHO_FfM7qdbxV6GPoNsYpcolTRVUPIh/view?usp=drive_link"},
+    {"issuer": "Claude Academy", "name": "Claude Code In Action", "url": "https://drive.google.com/file/d/1ivfYrWYkv4AtIFQRWRMCFshQhsl3dEA8/view?usp=drive_link"},
+    {"issuer": "Copado", "name": "Copado Certified Copado Data 360", "url": "https://drive.google.com/file/d/1IBZ--tp3e04sXi3qT5qaXsXfn8STV8k0/view?usp=drive_link"},
+    {"issuer": "Copado", "name": "Copado Certified Agentia Advanced", "url": "https://drive.google.com/file/d/1P3PhDazVKPPKrrjOE9E8mq9-UF4dvudY/view?usp=drive_link"},
 ]
 
 FACTS: list[tuple[re.Pattern[str], str]] = [
