@@ -173,7 +173,12 @@
               <h3>Verified AI &amp; Data Credentials</h3>
               <ul class="vt-list">
                 {% for cert in certifications %}
-                <li><strong>{{ cert.name }}</strong> — {{ cert.issuer }}</li>
+                <li>
+                  <strong>{{ cert.name }}</strong> — {{ cert.issuer }}
+                  {% if cert.url %}
+                  <a class="cert-link" href="{{ cert.url }}" target="_blank" rel="noopener noreferrer">View ↗</a>
+                  {% endif %}
+                </li>
                 {% endfor %}
               </ul>
             </div>
